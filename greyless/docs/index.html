@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greyless | green hydrogen planning for the ECO region</title>
+<meta name="description" content="Where can grey hydrogen turn green first? Hourly wind, solar and electrolyser sizing for ammonia plants and refineries in Azerbaijan, Kazakhstan, Kyrgyzstan, Pakistan, Türkiye and Uzbekistan.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">Greyless</span>
+    <span class="tag">Where can grey hydrogen turn green first?</span>
+  </div>
+  <nav>
+    <a href="#ranking">All sites</a>
+    <a href="#method">Method</a>
+    <a href="https://github.com/AdamMammadov/greyless" target="_blank" rel="noopener">Code</a>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="mapcol">
+    <div id="map" aria-label="Map of the six CECECO countries"></div>
+    <div class="maplegend">
+      <div class="lg-title">Cost of green hydrogen, USD/kg <span class="muted">(20 MW, base costs, 2023 weather)</span></div>
+      <div id="ramp" class="ramp"></div>
+      <div class="lg-row"><span class="lg-item"><span class="dot site"></span>Industrial hydrogen user, click to analyse</span><span class="lg-item"><span class="sq"></span>Grid point, hover for details</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="site-head">
+      <label for="site" class="muted small">Site</label>
+      <select id="site"></select>
+      <div id="site-meta" class="muted small"></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi big"><div class="k">Cost of green hydrogen</div><div class="v" id="k-lcoh">-</div><div class="s" id="k-range"></div></div>
+      <div class="kpi big"><div class="k">Grey hydrogen, incl. carbon</div><div class="v" id="k-grey">-</div><div class="s" id="k-gap"></div></div>
+      <div class="kpi"><div class="k">Wind / solar</div><div class="v" id="k-mix">-</div></div>
+      <div class="kpi"><div class="k">Green hydrogen</div><div class="v" id="k-h2">-</div></div>
+      <div class="kpi"><div class="k">Electrolyser use</div><div class="v" id="k-cf">-</div></div>
+      <div class="kpi"><div class="k">Capital cost</div><div class="v" id="k-capex">-</div></div>
+      <div class="kpi"><div class="k">Gas saved</div><div class="v" id="k-gas">-</div></div>
+      <div class="kpi"><div class="k">CO<sub>2</sub> avoided</div><div class="v" id="k-co2">-</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Where the cost comes from <span class="muted small">USD per kg</span></div>
+      <div id="split"></div>
+    </div>
+
+    <details class="card inputs" open>
+      <summary>Assumptions</summary>
+      <div class="presets">
+        <button data-preset="base" class="on">Today</button>
+        <button data-preset="y2030">2030 costs</button>
+        <button data-preset="y2030f">2030 + 5% finance</button>
+      </div>
+      <div class="grid2">
+        <label>Electrolyser size <span><b id="v-elecMw"></b> MW</span><input type="range" id="elecMw" min="5" max="100" step="5"></label>
+        <label>Weather years
+          <select id="years"></select>
+        </label>
+        <label>Wind, installed <span><b id="v-windCapex"></b> USD/kW</span><input type="range" id="windCapex" min="700" max="2000" step="50"></label>
+        <label>Solar, installed <span><b id="v-solarCapex"></b> USD/kW</span><input type="range" id="solarCapex" min="400" max="1600" step="20"></label>
+        <label>Electrolyser, installed <span><b id="v-elecCapex"></b> USD/kW</span><input type="range" id="elecCapex" min="500" max="3000" step="50"></label>
+        <label>Cost of capital <span><b id="v-wacc"></b> %</span><input type="range" id="wacc" min="3" max="14" step="0.5"></label>
+        <label>Value of gas <span><b id="v-gas"></b> USD/1000 m³</span><input type="range" id="gas" min="100" max="700" step="10"></label>
+        <label>Carbon price <span><b id="v-carbon"></b> USD/t CO₂</span><input type="range" id="carbon" min="0" max="200" step="5"></label>
+      </div>
+    </details>
+  </section>
+</main>
+
+<section class="charts">
+  <div class="card">
+    <div class="card-title">Hourly operation <span class="muted small" id="week-label"></span></div>
+    <div class="chart-legend"><span class="sw wind"></span>Wind <span class="sw solar"></span>Solar <span class="sw line"></span>Electrolyser load</div>
+    <div id="week" class="chart"></div>
+    <input type="range" id="week-slider" min="1" max="52" step="1" value="11" aria-label="Week of the year">
+  </div>
+  <div class="card">
+    <div class="card-title">Green hydrogen by month <span class="muted small">tonnes, average year</span></div>
+    <div id="months" class="chart"></div>
+  </div>
+</section>
+
+<section class="ranking" id="ranking">
+  <div class="row-head">
+    <h2>All sites with your assumptions</h2>
+    <span id="rank-status" class="muted small"></span>
+  </div>
+  <div class="table-wrap">
+    <table id="rank">
+      <thead><tr><th>Site</th><th>Hydrogen user</th><th class="n">Wind MW</th><th class="n">Solar MW</th><th class="n">Electrolyser use</th><th class="n">H₂ t/yr</th><th class="n">USD/kg</th><th class="n">Gap to grey</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="method" id="method">
+  <h2>How it works</h2>
+  <div class="cols">
+    <div>
+      <h3>The idea</h3>
+      <p>Ammonia plants and refineries already make hydrogen from natural gas. Their reformer can turn down, so it can act as the buffer for a green supply: hydrogen from an electrolyser is blended in whenever wind and sun allow, and the reformer covers the rest. No large hydrogen storage is needed, which is the most expensive part of a stand-alone green supply.</p>
+      <h3>The calculation</h3>
+      <p>For every hour of the selected years the electrolyser uses the smaller of the available wind and solar power and its own capacity, at 54 kWh per kg of hydrogen. The tool tries every combination of wind and solar capacity (a coarse grid up to four times the electrolyser size, then a finer grid around the best point) and keeps the one with the lowest levelised cost. Capital costs are annualised over 25 years for wind and solar and 20 years for the electrolyser; operation and maintenance includes stack replacement. Everything runs in your browser.</p>
+      <p>Replacing 1 kg of grey hydrogen saves 4.64 m³ of natural gas (reformer efficiency 76%, IEA) and 8.86 kg of CO₂ (IPCC emission factor for natural gas). The grey hydrogen cost shown is the value of that gas plus the carbon price.</p>
+    </div>
+    <div>
+      <h3>Data</h3>
+      <p>Hourly wind at 10 m and 50 m, solar radiation and temperature for 2019-2023 come from the NASA POWER project (MERRA-2 and CERES). Wind is extrapolated to a 120 m hub with the hourly shear between the two heights and converted with a generic 4-5 MW turbine curve and 12% losses. Solar uses a single-axis tracking plant (pvlib, DC/AC ratio 1.3). Country outlines: Natural Earth.</p>
+      <h3>Checks</h3>
+      <p>Without calibration, the model gives a 2019-2023 capacity factor of 40.4% at the Khizi-Absheron wind farm in Azerbaijan, against 42.5% implied by its expected yield of 893 GWh per year, and 21.9% at the Garadagh solar plant against 24.8% implied by 500 GWh per year. Both are slightly low, so results are on the safe side. The browser optimiser was checked against a linear programme (HiGHS) on the same data; they agree within 0.1%.</p>
+      <h3>Limits</h3>
+      <p>This is a screening tool. Weather data has a resolution of about 50 km, so a site study would add local measurements, grid connection, water supply and the actual turndown range of the plant. Default costs come from recent projects in the region (Khizi-Absheron wind, Garadagh solar) and the IEA range for electrolysers; they are deliberately conservative.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Greyless prototype by Adam Mammadov, Baku Engineering University, 2026. Weather: NASA POWER. Plant locations from public sources; capacities are not shown.
+</footer>
+
+<div id="tip" class="tip" role="tooltip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data/countries.js"></script>
+<script src="data/grid.js"></script>
+<script src="data/sites.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

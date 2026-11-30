@@ -1,0 +1,1430 @@
+[
+{
+"id": "g000",
+"country": "Uzbekistan",
+"lat": 37.5,
+"lon": 67.5
+},
+{
+"id": "g001",
+"country": "Uzbekistan",
+"lat": 38.75,
+"lon": 65.0
+},
+{
+"id": "g002",
+"country": "Uzbekistan",
+"lat": 38.75,
+"lon": 66.25
+},
+{
+"id": "g003",
+"country": "Uzbekistan",
+"lat": 38.75,
+"lon": 67.5
+},
+{
+"id": "g004",
+"country": "Uzbekistan",
+"lat": 40.0,
+"lon": 62.5
+},
+{
+"id": "g005",
+"country": "Uzbekistan",
+"lat": 40.0,
+"lon": 63.75
+},
+{
+"id": "g006",
+"country": "Uzbekistan",
+"lat": 40.0,
+"lon": 65.0
+},
+{
+"id": "g007",
+"country": "Uzbekistan",
+"lat": 40.0,
+"lon": 66.25
+},
+{
+"id": "g008",
+"country": "Uzbekistan",
+"lat": 40.0,
+"lon": 67.5
+},
+{
+"id": "g009",
+"country": "Uzbekistan",
+"lat": 40.0,
+"lon": 68.75
+},
+{
+"id": "g010",
+"country": "Uzbekistan",
+"lat": 41.25,
+"lon": 61.25
+},
+{
+"id": "g011",
+"country": "Uzbekistan",
+"lat": 41.25,
+"lon": 62.5
+},
+{
+"id": "g012",
+"country": "Uzbekistan",
+"lat": 41.25,
+"lon": 63.75
+},
+{
+"id": "g013",
+"country": "Uzbekistan",
+"lat": 41.25,
+"lon": 65.0
+},
+{
+"id": "g014",
+"country": "Uzbekistan",
+"lat": 41.25,
+"lon": 66.25
+},
+{
+"id": "g015",
+"country": "Uzbekistan",
+"lat": 41.25,
+"lon": 70.0
+},
+{
+"id": "g016",
+"country": "Uzbekistan",
+"lat": 42.5,
+"lon": 56.25
+},
+{
+"id": "g017",
+"country": "Uzbekistan",
+"lat": 42.5,
+"lon": 57.5
+},
+{
+"id": "g018",
+"country": "Uzbekistan",
+"lat": 42.5,
+"lon": 60.0
+},
+{
+"id": "g019",
+"country": "Uzbekistan",
+"lat": 42.5,
+"lon": 61.25
+},
+{
+"id": "g020",
+"country": "Uzbekistan",
+"lat": 42.5,
+"lon": 62.5
+},
+{
+"id": "g021",
+"country": "Uzbekistan",
+"lat": 42.5,
+"lon": 63.75
+},
+{
+"id": "g022",
+"country": "Uzbekistan",
+"lat": 42.5,
+"lon": 65.0
+},
+{
+"id": "g023",
+"country": "Uzbekistan",
+"lat": 43.75,
+"lon": 56.25
+},
+{
+"id": "g024",
+"country": "Uzbekistan",
+"lat": 43.75,
+"lon": 57.5
+},
+{
+"id": "g025",
+"country": "Uzbekistan",
+"lat": 43.75,
+"lon": 58.75
+},
+{
+"id": "g026",
+"country": "Uzbekistan",
+"lat": 43.75,
+"lon": 60.0
+},
+{
+"id": "g027",
+"country": "Uzbekistan",
+"lat": 43.75,
+"lon": 61.25
+},
+{
+"id": "g028",
+"country": "Uzbekistan",
+"lat": 45.0,
+"lon": 56.25
+},
+{
+"id": "g029",
+"country": "Uzbekistan",
+"lat": 45.0,
+"lon": 57.5
+},
+{
+"id": "g030",
+"country": "Uzbekistan",
+"lat": 45.0,
+"lon": 58.75
+},
+{
+"id": "g031",
+"country": "T\u00fcrkiye",
+"lat": 36.25,
+"lon": 30.0
+},
+{
+"id": "g032",
+"country": "T\u00fcrkiye",
+"lat": 36.25,
+"lon": 32.5
+},
+{
+"id": "g033",
+"country": "T\u00fcrkiye",
+"lat": 36.25,
+"lon": 33.75
+},
+{
+"id": "g034",
+"country": "T\u00fcrkiye",
+"lat": 36.25,
+"lon": 36.25
+},
+{
+"id": "g035",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 27.5
+},
+{
+"id": "g036",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 28.75
+},
+{
+"id": "g037",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 30.0
+},
+{
+"id": "g038",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 31.25
+},
+{
+"id": "g039",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 32.5
+},
+{
+"id": "g040",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 33.75
+},
+{
+"id": "g041",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 35.0
+},
+{
+"id": "g042",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 36.25
+},
+{
+"id": "g043",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 37.5
+},
+{
+"id": "g044",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 38.75
+},
+{
+"id": "g045",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 40.0
+},
+{
+"id": "g046",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 41.25
+},
+{
+"id": "g047",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 42.5
+},
+{
+"id": "g048",
+"country": "T\u00fcrkiye",
+"lat": 37.5,
+"lon": 43.75
+},
+{
+"id": "g049",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 27.5
+},
+{
+"id": "g050",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 28.75
+},
+{
+"id": "g051",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 30.0
+},
+{
+"id": "g052",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 31.25
+},
+{
+"id": "g053",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 32.5
+},
+{
+"id": "g054",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 33.75
+},
+{
+"id": "g055",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 35.0
+},
+{
+"id": "g056",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 36.25
+},
+{
+"id": "g057",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 37.5
+},
+{
+"id": "g058",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 38.75
+},
+{
+"id": "g059",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 40.0
+},
+{
+"id": "g060",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 41.25
+},
+{
+"id": "g061",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 42.5
+},
+{
+"id": "g062",
+"country": "T\u00fcrkiye",
+"lat": 38.75,
+"lon": 43.75
+},
+{
+"id": "g063",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 26.25
+},
+{
+"id": "g064",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 27.5
+},
+{
+"id": "g065",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 28.75
+},
+{
+"id": "g066",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 30.0
+},
+{
+"id": "g067",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 31.25
+},
+{
+"id": "g068",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 32.5
+},
+{
+"id": "g069",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 33.75
+},
+{
+"id": "g070",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 35.0
+},
+{
+"id": "g071",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 36.25
+},
+{
+"id": "g072",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 37.5
+},
+{
+"id": "g073",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 38.75
+},
+{
+"id": "g074",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 40.0
+},
+{
+"id": "g075",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 41.25
+},
+{
+"id": "g076",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 42.5
+},
+{
+"id": "g077",
+"country": "T\u00fcrkiye",
+"lat": 40.0,
+"lon": 43.75
+},
+{
+"id": "g078",
+"country": "T\u00fcrkiye",
+"lat": 41.25,
+"lon": 27.5
+},
+{
+"id": "g079",
+"country": "T\u00fcrkiye",
+"lat": 41.25,
+"lon": 28.75
+},
+{
+"id": "g080",
+"country": "T\u00fcrkiye",
+"lat": 41.25,
+"lon": 32.5
+},
+{
+"id": "g081",
+"country": "T\u00fcrkiye",
+"lat": 41.25,
+"lon": 33.75
+},
+{
+"id": "g082",
+"country": "T\u00fcrkiye",
+"lat": 41.25,
+"lon": 35.0
+},
+{
+"id": "g083",
+"country": "T\u00fcrkiye",
+"lat": 41.25,
+"lon": 36.25
+},
+{
+"id": "g084",
+"country": "T\u00fcrkiye",
+"lat": 41.25,
+"lon": 41.25
+},
+{
+"id": "g085",
+"country": "T\u00fcrkiye",
+"lat": 41.25,
+"lon": 42.5
+},
+{
+"id": "g086",
+"country": "Pakistan",
+"lat": 24.0,
+"lon": 67.5
+},
+{
+"id": "g087",
+"country": "Pakistan",
+"lat": 25.5,
+"lon": 63.0
+},
+{
+"id": "g088",
+"country": "Pakistan",
+"lat": 25.5,
+"lon": 64.5
+},
+{
+"id": "g089",
+"country": "Pakistan",
+"lat": 25.5,
+"lon": 66.0
+},
+{
+"id": "g090",
+"country": "Pakistan",
+"lat": 25.5,
+"lon": 67.5
+},
+{
+"id": "g091",
+"country": "Pakistan",
+"lat": 25.5,
+"lon": 69.0
+},
+{
+"id": "g092",
+"country": "Pakistan",
+"lat": 25.5,
+"lon": 70.5
+},
+{
+"id": "g093",
+"country": "Pakistan",
+"lat": 27.0,
+"lon": 64.5
+},
+{
+"id": "g094",
+"country": "Pakistan",
+"lat": 27.0,
+"lon": 66.0
+},
+{
+"id": "g095",
+"country": "Pakistan",
+"lat": 27.0,
+"lon": 67.5
+},
+{
+"id": "g096",
+"country": "Pakistan",
+"lat": 27.0,
+"lon": 69.0
+},
+{
+"id": "g097",
+"country": "Pakistan",
+"lat": 28.5,
+"lon": 63.0
+},
+{
+"id": "g098",
+"country": "Pakistan",
+"lat": 28.5,
+"lon": 64.5
+},
+{
+"id": "g099",
+"country": "Pakistan",
+"lat": 28.5,
+"lon": 66.0
+},
+{
+"id": "g100",
+"country": "Pakistan",
+"lat": 28.5,
+"lon": 67.5
+},
+{
+"id": "g101",
+"country": "Pakistan",
+"lat": 28.5,
+"lon": 69.0
+},
+{
+"id": "g102",
+"country": "Pakistan",
+"lat": 28.5,
+"lon": 70.5
+},
+{
+"id": "g103",
+"country": "Pakistan",
+"lat": 28.5,
+"lon": 72.0
+},
+{
+"id": "g104",
+"country": "Pakistan",
+"lat": 30.0,
+"lon": 67.5
+},
+{
+"id": "g105",
+"country": "Pakistan",
+"lat": 30.0,
+"lon": 69.0
+},
+{
+"id": "g106",
+"country": "Pakistan",
+"lat": 30.0,
+"lon": 70.5
+},
+{
+"id": "g107",
+"country": "Pakistan",
+"lat": 30.0,
+"lon": 72.0
+},
+{
+"id": "g108",
+"country": "Pakistan",
+"lat": 30.0,
+"lon": 73.5
+},
+{
+"id": "g109",
+"country": "Pakistan",
+"lat": 31.5,
+"lon": 69.0
+},
+{
+"id": "g110",
+"country": "Pakistan",
+"lat": 31.5,
+"lon": 70.5
+},
+{
+"id": "g111",
+"country": "Pakistan",
+"lat": 31.5,
+"lon": 72.0
+},
+{
+"id": "g112",
+"country": "Pakistan",
+"lat": 31.5,
+"lon": 73.5
+},
+{
+"id": "g113",
+"country": "Pakistan",
+"lat": 33.0,
+"lon": 70.5
+},
+{
+"id": "g114",
+"country": "Pakistan",
+"lat": 33.0,
+"lon": 72.0
+},
+{
+"id": "g115",
+"country": "Pakistan",
+"lat": 33.0,
+"lon": 73.5
+},
+{
+"id": "g116",
+"country": "Pakistan",
+"lat": 34.5,
+"lon": 72.0
+},
+{
+"id": "g117",
+"country": "Pakistan",
+"lat": 34.5,
+"lon": 73.5
+},
+{
+"id": "g118",
+"country": "Pakistan",
+"lat": 36.0,
+"lon": 72.0
+},
+{
+"id": "g119",
+"country": "Pakistan",
+"lat": 36.0,
+"lon": 73.5
+},
+{
+"id": "g120",
+"country": "Pakistan",
+"lat": 36.0,
+"lon": 75.0
+},
+{
+"id": "g121",
+"country": "Kyrgyzstan",
+"lat": 40.0,
+"lon": 70.0
+},
+{
+"id": "g122",
+"country": "Kyrgyzstan",
+"lat": 40.0,
+"lon": 71.0
+},
+{
+"id": "g123",
+"country": "Kyrgyzstan",
+"lat": 40.0,
+"lon": 72.0
+},
+{
+"id": "g124",
+"country": "Kyrgyzstan",
+"lat": 40.0,
+"lon": 73.0
+},
+{
+"id": "g125",
+"country": "Kyrgyzstan",
+"lat": 41.0,
+"lon": 73.0
+},
+{
+"id": "g126",
+"country": "Kyrgyzstan",
+"lat": 41.0,
+"lon": 74.0
+},
+{
+"id": "g127",
+"country": "Kyrgyzstan",
+"lat": 41.0,
+"lon": 75.0
+},
+{
+"id": "g128",
+"country": "Kyrgyzstan",
+"lat": 41.0,
+"lon": 76.0
+},
+{
+"id": "g129",
+"country": "Kyrgyzstan",
+"lat": 42.0,
+"lon": 71.0
+},
+{
+"id": "g130",
+"country": "Kyrgyzstan",
+"lat": 42.0,
+"lon": 72.0
+},
+{
+"id": "g131",
+"country": "Kyrgyzstan",
+"lat": 42.0,
+"lon": 73.0
+},
+{
+"id": "g132",
+"country": "Kyrgyzstan",
+"lat": 42.0,
+"lon": 74.0
+},
+{
+"id": "g133",
+"country": "Kyrgyzstan",
+"lat": 42.0,
+"lon": 75.0
+},
+{
+"id": "g134",
+"country": "Kyrgyzstan",
+"lat": 42.0,
+"lon": 76.0
+},
+{
+"id": "g135",
+"country": "Kyrgyzstan",
+"lat": 42.0,
+"lon": 77.0
+},
+{
+"id": "g136",
+"country": "Kyrgyzstan",
+"lat": 42.0,
+"lon": 78.0
+},
+{
+"id": "g137",
+"country": "Kyrgyzstan",
+"lat": 42.0,
+"lon": 79.0
+},
+{
+"id": "g138",
+"country": "Kyrgyzstan",
+"lat": 43.0,
+"lon": 74.0
+},
+{
+"id": "g139",
+"country": "Kazakhstan",
+"lat": 42.0,
+"lon": 68.0
+},
+{
+"id": "g140",
+"country": "Kazakhstan",
+"lat": 42.0,
+"lon": 70.0
+},
+{
+"id": "g141",
+"country": "Kazakhstan",
+"lat": 44.0,
+"lon": 52.0
+},
+{
+"id": "g142",
+"country": "Kazakhstan",
+"lat": 44.0,
+"lon": 54.0
+},
+{
+"id": "g143",
+"country": "Kazakhstan",
+"lat": 44.0,
+"lon": 62.0
+},
+{
+"id": "g144",
+"country": "Kazakhstan",
+"lat": 44.0,
+"lon": 64.0
+},
+{
+"id": "g145",
+"country": "Kazakhstan",
+"lat": 44.0,
+"lon": 66.0
+},
+{
+"id": "g146",
+"country": "Kazakhstan",
+"lat": 44.0,
+"lon": 68.0
+},
+{
+"id": "g147",
+"country": "Kazakhstan",
+"lat": 44.0,
+"lon": 70.0
+},
+{
+"id": "g148",
+"country": "Kazakhstan",
+"lat": 44.0,
+"lon": 72.0
+},
+{
+"id": "g149",
+"country": "Kazakhstan",
+"lat": 44.0,
+"lon": 74.0
+},
+{
+"id": "g150",
+"country": "Kazakhstan",
+"lat": 44.0,
+"lon": 76.0
+},
+{
+"id": "g151",
+"country": "Kazakhstan",
+"lat": 44.0,
+"lon": 78.0
+},
+{
+"id": "g152",
+"country": "Kazakhstan",
+"lat": 44.0,
+"lon": 80.0
+},
+{
+"id": "g153",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 54.0
+},
+{
+"id": "g154",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 56.0
+},
+{
+"id": "g155",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 58.0
+},
+{
+"id": "g156",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 60.0
+},
+{
+"id": "g157",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 62.0
+},
+{
+"id": "g158",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 64.0
+},
+{
+"id": "g159",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 66.0
+},
+{
+"id": "g160",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 68.0
+},
+{
+"id": "g161",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 70.0
+},
+{
+"id": "g162",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 72.0
+},
+{
+"id": "g163",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 74.0
+},
+{
+"id": "g164",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 76.0
+},
+{
+"id": "g165",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 78.0
+},
+{
+"id": "g166",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 80.0
+},
+{
+"id": "g167",
+"country": "Kazakhstan",
+"lat": 46.0,
+"lon": 82.0
+},
+{
+"id": "g168",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 48.0
+},
+{
+"id": "g169",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 50.0
+},
+{
+"id": "g170",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 52.0
+},
+{
+"id": "g171",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 54.0
+},
+{
+"id": "g172",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 56.0
+},
+{
+"id": "g173",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 58.0
+},
+{
+"id": "g174",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 60.0
+},
+{
+"id": "g175",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 62.0
+},
+{
+"id": "g176",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 64.0
+},
+{
+"id": "g177",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 66.0
+},
+{
+"id": "g178",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 68.0
+},
+{
+"id": "g179",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 70.0
+},
+{
+"id": "g180",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 72.0
+},
+{
+"id": "g181",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 74.0
+},
+{
+"id": "g182",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 76.0
+},
+{
+"id": "g183",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 78.0
+},
+{
+"id": "g184",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 80.0
+},
+{
+"id": "g185",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 82.0
+},
+{
+"id": "g186",
+"country": "Kazakhstan",
+"lat": 48.0,
+"lon": 84.0
+},
+{
+"id": "g187",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 48.0
+},
+{
+"id": "g188",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 50.0
+},
+{
+"id": "g189",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 52.0
+},
+{
+"id": "g190",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 54.0
+},
+{
+"id": "g191",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 56.0
+},
+{
+"id": "g192",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 58.0
+},
+{
+"id": "g193",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 60.0
+},
+{
+"id": "g194",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 62.0
+},
+{
+"id": "g195",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 64.0
+},
+{
+"id": "g196",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 66.0
+},
+{
+"id": "g197",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 68.0
+},
+{
+"id": "g198",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 70.0
+},
+{
+"id": "g199",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 72.0
+},
+{
+"id": "g200",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 74.0
+},
+{
+"id": "g201",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 76.0
+},
+{
+"id": "g202",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 78.0
+},
+{
+"id": "g203",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 80.0
+},
+{
+"id": "g204",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 82.0
+},
+{
+"id": "g205",
+"country": "Kazakhstan",
+"lat": 50.0,
+"lon": 84.0
+},
+{
+"id": "g206",
+"country": "Kazakhstan",
+"lat": 52.0,
+"lon": 62.0
+},
+{
+"id": "g207",
+"country": "Kazakhstan",
+"lat": 52.0,
+"lon": 64.0
+},
+{
+"id": "g208",
+"country": "Kazakhstan",
+"lat": 52.0,
+"lon": 66.0
+},
+{
+"id": "g209",
+"country": "Kazakhstan",
+"lat": 52.0,
+"lon": 68.0
+},
+{
+"id": "g210",
+"country": "Kazakhstan",
+"lat": 52.0,
+"lon": 70.0
+},
+{
+"id": "g211",
+"country": "Kazakhstan",
+"lat": 52.0,
+"lon": 72.0
+},
+{
+"id": "g212",
+"country": "Kazakhstan",
+"lat": 52.0,
+"lon": 74.0
+},
+{
+"id": "g213",
+"country": "Kazakhstan",
+"lat": 52.0,
+"lon": 76.0
+},
+{
+"id": "g214",
+"country": "Kazakhstan",
+"lat": 52.0,
+"lon": 78.0
+},
+{
+"id": "g215",
+"country": "Kazakhstan",
+"lat": 54.0,
+"lon": 64.0
+},
+{
+"id": "g216",
+"country": "Kazakhstan",
+"lat": 54.0,
+"lon": 66.0
+},
+{
+"id": "g217",
+"country": "Kazakhstan",
+"lat": 54.0,
+"lon": 68.0
+},
+{
+"id": "g218",
+"country": "Kazakhstan",
+"lat": 54.0,
+"lon": 70.0
+},
+{
+"id": "g219",
+"country": "Kazakhstan",
+"lat": 54.0,
+"lon": 72.0
+},
+{
+"id": "g220",
+"country": "Kazakhstan",
+"lat": 54.0,
+"lon": 76.0
+},
+{
+"id": "g221",
+"country": "Azerbaijan",
+"lat": 39.0,
+"lon": 45.75
+},
+{
+"id": "g222",
+"country": "Azerbaijan",
+"lat": 39.0,
+"lon": 46.5
+},
+{
+"id": "g223",
+"country": "Azerbaijan",
+"lat": 39.0,
+"lon": 48.75
+},
+{
+"id": "g224",
+"country": "Azerbaijan",
+"lat": 39.75,
+"lon": 45.0
+},
+{
+"id": "g225",
+"country": "Azerbaijan",
+"lat": 39.75,
+"lon": 46.5
+},
+{
+"id": "g226",
+"country": "Azerbaijan",
+"lat": 39.75,
+"lon": 47.25
+},
+{
+"id": "g227",
+"country": "Azerbaijan",
+"lat": 39.75,
+"lon": 48.0
+},
+{
+"id": "g228",
+"country": "Azerbaijan",
+"lat": 39.75,
+"lon": 48.75
+},
+{
+"id": "g229",
+"country": "Azerbaijan",
+"lat": 40.5,
+"lon": 45.75
+},
+{
+"id": "g230",
+"country": "Azerbaijan",
+"lat": 40.5,
+"lon": 46.5
+},
+{
+"id": "g231",
+"country": "Azerbaijan",
+"lat": 40.5,
+"lon": 47.25
+},
+{
+"id": "g232",
+"country": "Azerbaijan",
+"lat": 40.5,
+"lon": 48.0
+},
+{
+"id": "g233",
+"country": "Azerbaijan",
+"lat": 40.5,
+"lon": 48.75
+},
+{
+"id": "g234",
+"country": "Azerbaijan",
+"lat": 40.5,
+"lon": 49.5
+},
+{
+"id": "g235",
+"country": "Azerbaijan",
+"lat": 41.25,
+"lon": 47.25
+},
+{
+"id": "g236",
+"country": "Azerbaijan",
+"lat": 41.25,
+"lon": 48.0
+},
+{
+"id": "g237",
+"country": "Azerbaijan",
+"lat": 41.25,
+"lon": 48.75
+}
+]

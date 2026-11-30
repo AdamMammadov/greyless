@@ -1,0 +1,17 @@
+[
+ {"id": "sumgait", "country": "Azerbaijan", "place": "Sumgait", "plant": "SOCAR Carbamide (ammonia and urea)", "type": "ammonia", "lat": 40.62, "lon": 49.60},
+ {"id": "baku", "country": "Azerbaijan", "place": "Baku", "plant": "Heydar Aliyev Oil Refinery", "type": "refinery", "lat": 40.36, "lon": 49.93},
+ {"id": "aktau", "country": "Kazakhstan", "place": "Aktau", "plant": "KazAzot (ammonia)", "type": "ammonia", "lat": 43.65, "lon": 51.17},
+ {"id": "atyrau", "country": "Kazakhstan", "place": "Atyrau", "plant": "Atyrau Refinery", "type": "refinery", "lat": 47.06, "lon": 51.95},
+ {"id": "shymkent", "country": "Kazakhstan", "place": "Shymkent", "plant": "Shymkent Refinery (PKOP)", "type": "refinery", "lat": 42.40, "lon": 69.62},
+ {"id": "balykchy", "country": "Kyrgyzstan", "place": "Balykchy, Issyk-Kul", "plant": "New small green ammonia unit (fertiliser import substitution)", "type": "new", "lat": 42.46, "lon": 76.18},
+ {"id": "portqasim", "country": "Pakistan", "place": "Port Qasim, Karachi", "plant": "Fauji fertiliser complex (ammonia and urea)", "type": "ammonia", "lat": 24.78, "lon": 67.35},
+ {"id": "daharki", "country": "Pakistan", "place": "Daharki, Sindh", "plant": "Engro Fertilizers (ammonia and urea)", "type": "ammonia", "lat": 28.05, "lon": 69.70},
+ {"id": "sadiqabad", "country": "Pakistan", "place": "Sadiqabad, Punjab", "plant": "Fatima Fertilizer and FFC Goth Machhi", "type": "ammonia", "lat": 28.30, "lon": 70.13},
+ {"id": "kocaeli", "country": "Türkiye", "place": "Kocaeli", "plant": "IGSAS (ammonia and urea) and Tupras Izmit Refinery", "type": "ammonia", "lat": 40.75, "lon": 29.83},
+ {"id": "aliaga", "country": "Türkiye", "place": "Aliağa, Izmir", "plant": "STAR and Tupras Izmir refineries", "type": "refinery", "lat": 38.80, "lon": 26.97},
+ {"id": "navoi", "country": "Uzbekistan", "place": "Navoi", "plant": "Navoiyazot (ammonia and urea)", "type": "ammonia", "lat": 40.10, "lon": 65.37},
+ {"id": "chirchiq", "country": "Uzbekistan", "place": "Chirchiq", "plant": "Maxam-Chirchiq (ammonia)", "type": "ammonia", "lat": 41.47, "lon": 69.58},
+ {"id": "fergana", "country": "Uzbekistan", "place": "Fergana", "plant": "Ferganaazot (ammonia)", "type": "ammonia", "lat": 40.38, "lon": 71.78},
+ {"id": "khizi_ref", "country": "Azerbaijan", "place": "Khizi-Absheron wind farm", "plant": "Validation site (240 MW wind)", "type": "validation", "lat": 40.80, "lon": 49.30}
+]
