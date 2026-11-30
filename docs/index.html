@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greyless | green hydrogen planning for the ECO region</title>
+<meta name="description" content="Where can grey hydrogen turn green first? Hourly wind, solar and electrolyser sizing for ammonia plants and refineries in Azerbaijan, Kazakhstan, Kyrgyzstan, Pakistan, Türkiye and Uzbekistan.">
+<meta property="og:title" content="Greyless: where can grey hydrogen turn green first?">
+<meta property="og:description" content="Hourly green hydrogen planning for ammonia plants and refineries in the six CECECO countries. Live map, site analysis and one-page reports.">
+<meta property="og:image" content="https://greyless-th.vercel.app/og.png">
+<meta property="og:url" content="https://greyless-th.vercel.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <a class="brand" href="#">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0f4a96"/><path d="M16 5a11 11 0 0 0 0 22z" fill="#9aa4b0"/><path d="M16 5a11 11 0 0 1 0 22z" fill="#00b894"/><circle cx="16" cy="16" r="4.2" fill="#fff"/></svg>
+    <span class="logo">Greyless</span>
+  </a>
+  <nav>
+    <a href="#tool" data-i18n="nav_tool"></a>
+    <a href="#ranking" data-i18n="nav_sites"></a>
+    <a href="#method" data-i18n="nav_method"></a>
+    <a href="https://github.com/AdamMammadov/greyless" target="_blank" rel="noopener" data-i18n="nav_code"></a>
+    <button id="tour-start" class="ghost" data-i18n="tour_btn"></button>
+    <select id="lang" aria-label="Language">
+      <option value="en">EN</option><option value="az">AZ</option><option value="ru">RU</option><option value="tr">TR</option>
+    </select>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="eyebrow" data-i18n="hero_eyebrow"></div>
+    <h1 data-i18n="hero_title"></h1>
+    <p class="lead" data-i18n="hero_lead"></p>
+    <div class="cta">
+      <a class="btn primary" href="#tool" data-i18n="hero_cta_tool"></a>
+      <button class="btn" id="tour-start-2" data-i18n="hero_cta_tour"></button>
+    </div>
+    <div class="stats" data-i18n="stats"></div>
+  </div>
+  <div class="findings">
+    <div class="finding"><b data-i18n="f1_num"></b><span data-i18n="f1_text"></span></div>
+    <div class="finding"><b data-i18n="f2_num"></b><span data-i18n="f2_text"></span></div>
+    <div class="finding"><b data-i18n="f3_num"></b><span data-i18n="f3_text"></span></div>
+  </div>
+</section>
+
+<section class="steps">
+  <h2 data-i18n="steps_title"></h2>
+  <ol>
+    <li><span>1</span><p data-i18n="step1"></p></li>
+    <li><span>2</span><p data-i18n="step2"></p></li>
+    <li><span>3</span><p data-i18n="step3"></p></li>
+  </ol>
+</section>
+
+<main class="layout" id="tool">
+  <section class="mapcol">
+    <div id="map" aria-label="Map"></div>
+    <div class="maplegend">
+      <div class="lg-title" id="legend-title"></div>
+      <div id="ramp" class="ramp"></div>
+      <div id="ramp-labels" class="ramp-labels"></div>
+      <div class="lg-row"><span class="lg-item"><span class="dot site"></span><span data-i18n="legend_site"></span></span><span class="lg-item"><span class="sq"></span><span data-i18n="legend_grid"></span></span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="site-head">
+      <label for="site" class="muted small" data-i18n="site_label"></label>
+      <select id="site"></select>
+      <div id="site-meta" class="muted small"></div>
+    </div>
+
+    <div class="kpis" id="kpis">
+      <div class="kpi big"><div class="k" data-i18n="k_lcoh"></div><div class="v" id="k-lcoh">-</div><div class="s" id="k-range"></div></div>
+      <div class="kpi big"><div class="k" data-i18n="k_grey"></div><div class="v" id="k-grey">-</div><div class="s" id="k-gap"></div></div>
+      <div class="kpi"><div class="k" data-i18n="k_mix"></div><div class="v" id="k-mix">-</div></div>
+      <div class="kpi"><div class="k" data-i18n="k_h2"></div><div class="v" id="k-h2">-</div></div>
+      <div class="kpi"><div class="k" data-i18n="k_cf"></div><div class="v" id="k-cf">-</div></div>
+      <div class="kpi"><div class="k" data-i18n="k_capex"></div><div class="v" id="k-capex">-</div></div>
+      <div class="kpi"><div class="k" data-i18n="k_gas"></div><div class="v" id="k-gas">-</div></div>
+      <div class="kpi"><div class="k" data-i18n="k_co2"></div><div class="v" id="k-co2">-</div></div>
+    </div>
+
+    <div class="card" id="split-card">
+      <div class="card-title"><span data-i18n="split_title"></span> <span class="muted small" data-i18n="unit_usdkg"></span></div>
+      <div id="split"></div>
+    </div>
+
+    <div class="card" id="compare-card">
+      <div class="card-title" data-i18n="compare_title"></div>
+      <div id="compare"></div>
+    </div>
+
+    <details class="card inputs" open id="inputs">
+      <summary data-i18n="inputs_title"></summary>
+      <div class="presets">
+        <button data-preset="base" class="on" data-i18n="preset_today"></button>
+        <button data-preset="y2030" data-i18n="preset_2030"></button>
+        <button data-preset="y2030f" data-i18n="preset_2030f"></button>
+      </div>
+      <div class="grid2">
+        <label><span data-i18n="in_elec"></span> <span><b id="v-elecMw"></b> MW</span><input type="range" id="elecMw" min="5" max="100" step="5"></label>
+        <label><span data-i18n="in_years"></span><select id="years"></select></label>
+        <label><span data-i18n="in_wind"></span> <span><b id="v-windCapex"></b> USD/kW</span><input type="range" id="windCapex" min="700" max="2000" step="50"></label>
+        <label><span data-i18n="in_solar"></span> <span><b id="v-solarCapex"></b> USD/kW</span><input type="range" id="solarCapex" min="400" max="1600" step="20"></label>
+        <label><span data-i18n="in_elecCapex"></span> <span><b id="v-elecCapex"></b> USD/kW</span><input type="range" id="elecCapex" min="500" max="3000" step="50"></label>
+        <label><span data-i18n="in_wacc"></span> <span><b id="v-wacc"></b> %</span><input type="range" id="wacc" min="3" max="14" step="0.5"></label>
+        <label><span data-i18n="in_gas"></span> <span><b id="v-gas"></b> USD/1000 m³</span><input type="range" id="gas" min="100" max="700" step="10"></label>
+        <label><span data-i18n="in_carbon"></span> <span><b id="v-carbon"></b> USD/t CO₂</span><input type="range" id="carbon" min="0" max="200" step="5"></label>
+      </div>
+    </details>
+  </section>
+</main>
+
+<section class="charts">
+  <div class="card" id="parity-card">
+    <div class="card-title" data-i18n="parity_title"></div>
+    <div id="parity" class="chart"></div>
+    <div class="muted small" id="parity-note"></div>
+  </div>
+  <div class="card report-card">
+    <button class="btn primary wide" id="report-btn" data-i18n="report_btn"></button>
+  </div>
+</section>
+
+<section class="charts">
+  <div class="card">
+    <div class="card-title"><span data-i18n="week_title"></span> <span class="muted small" id="week-label"></span></div>
+    <div class="chart-legend"><span class="sw wind"></span><span data-i18n="leg_wind"></span> <span class="sw solar"></span><span data-i18n="leg_solar"></span> <span class="sw line"></span><span data-i18n="leg_load"></span></div>
+    <div id="week" class="chart"></div>
+    <input type="range" id="week-slider" min="1" max="52" step="1" value="11" aria-label="Week">
+  </div>
+  <div class="card">
+    <div class="card-title"><span data-i18n="months_title"></span> <span class="muted small" data-i18n="months_unit"></span></div>
+    <div id="months" class="chart"></div>
+  </div>
+</section>
+
+<section class="ranking" id="ranking">
+  <div class="row-head">
+    <h2 data-i18n="rank_title"></h2>
+    <span class="muted small" data-i18n="rank_hint"></span>
+  </div>
+  <div class="table-wrap">
+    <table id="rank">
+      <thead><tr><th data-i18n="th_site"></th><th data-i18n="th_user"></th><th class="n" data-i18n="th_wind"></th><th class="n" data-i18n="th_solar"></th><th class="n" data-i18n="th_use"></th><th class="n" data-i18n="th_h2"></th><th class="n" data-i18n="th_lcoh"></th><th class="n" data-i18n="th_gap"></th><th class="n" data-i18n="th_be"></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="method" id="method">
+  <h2 data-i18n="method_title"></h2>
+  <div class="cols">
+    <div>
+      <h3 data-i18n="m_idea_h"></h3><p data-i18n="m_idea"></p>
+      <h3 data-i18n="m_calc_h"></h3><p data-i18n="m_calc"></p><p data-i18n="m_calc2"></p>
+    </div>
+    <div>
+      <h3 data-i18n="m_data_h"></h3><p data-i18n="m_data"></p>
+      <h3 data-i18n="m_check_h"></h3><p data-i18n="m_check"></p>
+      <h3 data-i18n="m_limits_h"></h3><p data-i18n="m_limits"></p>
+    </div>
+  </div>
+</section>
+
+<footer data-i18n="footer"></footer>
+</div>
+
+<div id="report" class="report" aria-hidden="true"></div>
+<div id="tip" class="tip" role="tooltip"></div>
+<div id="tour" class="tour" role="dialog" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data/countries.js"></script>
+<script src="data/grid.js"></script>
+<script src="data/sites.js"></script>
+<script src="data/surfaces.js"></script>
+<script src="engine.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>
