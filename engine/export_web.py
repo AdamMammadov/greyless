@@ -10,11 +10,12 @@ from power import site_profiles
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/data"
 YEARS = list(range(2019, 2024))
+ATLAS = json.load(open(ROOT / "data/atlas.json"))
 
 sites = [s for s in json.load(open(ROOT / "data/sites.json")) if s["type"] != "validation"]
 packed = []
 for s in sites:
-    fw, fs = site_profiles(ROOT / "data/raw", s, YEARS)
+    fw, fs = site_profiles(ROOT / "data/raw", s, YEARS, ATLAS[s["id"]])
     q = lambda a: base64.b64encode(np.round(np.clip(a, 0, 1) * 255).astype(np.uint8).tobytes()).decode()
     packed.append(dict(s, wind=q(fw), solar=q(fs)))
 (OUT / "sites.js").write_text("window.GL_YEARS = %s;\nwindow.GL_SITES = %s;\n" % (json.dumps(YEARS), json.dumps(packed)))

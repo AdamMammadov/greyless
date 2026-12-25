@@ -45,12 +45,38 @@ def solar_cf(df, lat, lon, scale=1.0):
     return np.minimum(p_dc, 1.0).clip(lower=0).values
 
 
-def site_profiles(raw_dir, site, years):
+def speed_100m(df):
+    alpha = np.log(df["WS50M"].clip(lower=0.5) / df["WS10M"].clip(lower=0.5)) / np.log(5.0)
+    return df["WS50M"] * 2.0 ** alpha.clip(0.05, 0.35)
+
+
+def atlas_scale(frames, atlas, siting="ws100_p75"):
+    """Factors that bring the reanalysis to the long-term atlas level.
+
+    The hourly pattern comes from NASA POWER, the level from the Global Wind
+    Atlas and the Global Solar Atlas. The wind level is the 75th percentile of
+    land within 50 km: a good site near the plant, not the best one.
+    """
+    if not atlas:
+        return 1.0, 1.0
+    v = np.mean([speed_100m(df).mean() for df in frames])
+    ghi = np.mean([df["ALLSKY_SFC_SW_DWN"].clip(lower=0).sum() / 1000 for df in frames])
+    kw = atlas[siting] / v if atlas.get(siting) else 1.0
+    ks = atlas["ghi"] / ghi if atlas.get("ghi") else 1.0
+    return kw, ks
+
+
+def site_profiles(raw_dir, site, years, atlas=None, scale_years=None, siting="ws100_p75"):
     """Concatenated hourly wind and solar capacity factors (8760 h per year, leap day dropped)."""
+    frames = {}
+    for y in sorted(set(years) | set(scale_years or years)):
+        df = load_weather(f"{raw_dir}/{site['id']}_{y}.json")
+        frames[y] = df[~((df.index.month == 2) & (df.index.day == 29))]
+    kw, ks = atlas_scale([frames[y] for y in (scale_years or years)], atlas, siting)
     w, s = [], []
     for y in years:
-        df = load_weather(f"{raw_dir}/{site['id']}_{y}.json")
-        df = df[~((df.index.month == 2) & (df.index.day == 29))]
-        w.append(wind_cf(df))
+        df = frames[y].copy()
+        df["ALLSKY_SFC_SW_DWN"] = df["ALLSKY_SFC_SW_DWN"] * ks
+        w.append(wind_cf(df, kw))
         s.append(solar_cf(df, site["lat"], site["lon"]))
     return np.concatenate(w), np.concatenate(s)

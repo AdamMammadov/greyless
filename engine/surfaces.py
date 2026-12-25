@@ -14,11 +14,12 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from power import site_profiles, load_weather, wind_cf, solar_cf
+from power import site_profiles
 from optimise import blended, flat_supply
 
 ROOT = Path(__file__).resolve().parents[1]
 YEARS = list(range(2019, 2024))
+ATLAS = json.load(open(ROOT / "data/atlas.json"))
 SITE_RATIOS = np.round(np.arange(0, 4.0001, 0.1), 2)
 GRID_RATIOS = np.round(np.arange(0, 4.0001, 0.25), 2)
 
@@ -38,9 +39,9 @@ def pack(a):
 def site_job(s):
     per_year = []
     for y in YEARS:
-        fw, fs = site_profiles(ROOT / "data/raw", s, [y])
+        fw, fs = site_profiles(ROOT / "data/raw", s, [y], ATLAS[s["id"]], YEARS)
         per_year.append(pack(surface(fw, fs, SITE_RATIOS)))
-    fw, fs = site_profiles(ROOT / "data/raw", s, [2023])
+    fw, fs = site_profiles(ROOT / "data/raw", s, [2023], ATLAS[s["id"]], YEARS)
     b = blended(fw, fs)
     f = flat_supply(fw, fs, b["h2_t"])
     flat = {k: float(f[k]) for k in ["wind_mw", "solar_mw", "elec_mw", "store_t", "h2_t", "lcoh"]}
@@ -49,15 +50,14 @@ def site_job(s):
 
 
 def grid_job(p):
-    df = load_weather(ROOT / f"data/raw_grid/{p['id']}_2023.json")
-    df = df[~((df.index.month == 2) & (df.index.day == 29))]
-    return surface(wind_cf(df), solar_cf(df, p["lat"], p["lon"]), GRID_RATIOS)
+    fw, fs = site_profiles(ROOT / "data/raw_grid", p, [2023], ATLAS[p["id"]])
+    return surface(fw, fs, GRID_RATIOS)
 
 
 if __name__ == "__main__":
     out_dir = Path(sys.argv[1])
     sites = [s for s in json.load(open(ROOT / "data/sites.json")) if s["type"] != "validation"]
-    pts = json.load(open(ROOT / "data/grid_points.json"))
+    pts = [p for p in json.load(open(ROOT / "data/grid_points.json")) if ATLAS[p["id"]].get("ws100_p75")]
     with ProcessPoolExecutor(4) as ex:
         site_res = list(ex.map(site_job, sites))
         grid_res = list(ex.map(grid_job, pts, chunksize=8))

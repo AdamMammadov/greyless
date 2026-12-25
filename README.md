@@ -10,7 +10,7 @@ Greyless sizes wind, solar and electrolyser capacity for existing hydrogen users
 
 ## What the demo does
 
-- Map of the six countries: 238 grid points and 14 industrial sites, coloured by the cost of green hydrogen. The colours follow your assumptions.
+- Map of the six countries: 237 grid points and 14 industrial sites, coloured by the cost of green hydrogen. The colours follow your assumptions.
 - Site analysis: least-cost wind and solar mix for any electrolyser size, cost per kg with its range over five weather years, capital cost, gas saved, CO2 avoided, gap to grey hydrogen and break-even carbon price.
 - Blended or stand-alone: what the same yearly volume would cost as a flat supply with hydrogen storage.
 - Path to parity: today, with 2030 equipment costs, and with 5% finance, against the grey hydrogen band.
@@ -23,19 +23,22 @@ Everything runs in the browser; there is no server.
 
 ## Why existing plants
 
-An ammonia plant already has a steam methane reformer that can turn down. If green hydrogen is blended in whenever wind and sun are available and the reformer covers the rest, no large hydrogen storage is needed. Across the 14 sites that is 22-71% cheaper than delivering the same yearly volume as a flat stream from storage (27-56% at the four case-study sites in the proposal).
+An ammonia plant already has a steam methane reformer that can turn down. If green hydrogen is blended in whenever wind and sun are available and the reformer covers the rest, no large hydrogen storage is needed. Across the 14 sites that is 18-43% cheaper than delivering the same yearly volume as a flat stream from storage.
 
 ## Results at base costs (20 MW electrolyser, 2019-2023 weather)
 
 | Site | LCOH, USD/kg |
 |---|---|
-| Atyrau, Kazakhstan | 5.28 |
-| Port Qasim, Pakistan | 5.40 |
-| Aktau, Kazakhstan | 5.42 |
-| Navoi, Uzbekistan | 5.46 |
-| Aliağa, Türkiye | 5.68 |
+| Sumgait, Azerbaijan | 5.32 |
+| Baku, Azerbaijan | 5.33 |
+| Atyrau, Kazakhstan | 5.37 |
+| Port Qasim, Pakistan | 5.38 |
+| Aktau, Kazakhstan | 5.54 |
+| Navoi, Uzbekistan | 5.60 |
 | ... | ... |
-| Balykchy, Kyrgyzstan | 8.73 |
+| Fergana, Uzbekistan | 9.15 |
+
+The first four are too close to rank. If the wind farm gets an average or a top location instead of a good one, Sumgait moves between 5.06 and 5.64.
 
 With 2030 equipment costs and 5% finance the best sites reach about USD 3.3/kg, against USD 2.15-2.61/kg for grey hydrogen with CO2 at USD 85/t.
 
@@ -44,6 +47,7 @@ With 2030 equipment costs and 5% finance the best sites reach about USD 3.3/kg, 
 ```
 engine/
   weather.py       download hourly weather from NASA POWER
+  atlas.py         long-term wind and solar levels (Global Wind Atlas, Global Solar Atlas)
   power.py         wind and solar capacity factors (power curve, pvlib tracking plant)
   optimise.py      least-cost sizing; blended mode and flat supply with storage (HiGHS)
   grid_points.py   regular screening grid inside the six countries
@@ -66,6 +70,7 @@ python engine/weather.py data/sites.json data/raw 2019 2023
 python engine/weather.py data/validation_sites.json data/raw 2019 2023
 python engine/grid_points.py data/ne_50m_countries.geojson data/grid_points.json
 python engine/weather.py data/grid_points.json data/raw_grid 2023 2023
+python engine/atlas.py data/sites.json data/validation_sites.json data/grid_points.json
 python engine/screening.py
 python engine/export_web.py
 python engine/surfaces.py docs/data
@@ -87,6 +92,7 @@ The Node tests check that the browser engine reproduces the Python results for e
 ## Method in short
 
 - Weather: NASA POWER hourly data, 2019-2023 (MERRA-2 wind at 10 m and 50 m, CERES radiation).
+- Level: wind scaled to the Global Wind Atlas (250 m; 75th percentile of land within 50 km of the plant), radiation scaled to the Global Solar Atlas.
 - Wind: hourly shear to a 120 m hub, generic 4-5 MW power curve, 12% losses.
 - Solar: single-axis tracking plant, DC/AC 1.3, pvlib.
 - Electrolyser: 54 kWh/kg, hourly load = min(electrolyser size, wind + solar).
@@ -97,11 +103,17 @@ The Node tests check that the browser engine reproduces the Python results for e
 
 ## Validation
 
-Without calibration the model gives a 2019-2023 capacity factor of 40.4% at the Khizi-Absheron wind farm (42.5% implied by the EBRD yield estimate of 893 GWh/yr) and 21.9% at the Garadagh solar plant (24.8% implied by 500 GWh/yr). Both are a little low, so costs are on the conservative side.
+Capacity factors, model against reference: Khizi-Absheron wind farm 40% against 42.5% expected; Zhanatas wind farm 37% against 40% expected. The Garadagh solar plant delivered about 1.0 TWh in its first two years; the model gives 0.92 TWh. In Jhimpir, Pakistan, the model gives about 39% for modern turbines, while the country's wind fleet delivered 24% in 2024-25: its turbines are older and the grid turned away about a quarter of the planned output. The sizing search agrees with a linear programme within 0.1%, and automated tests check this.
+
+Sources: EBRD (893 GWh/yr for Khizi-Absheron), AIIB (350 GWh/yr for Zhanatas), Azerbaijan Ministry of Energy (1 TWh in two years for Garadagh), NEPRA data as reported by the Pakistani press.
 
 ## Limits
 
-Screening level. Weather resolution is about 50 km; a plant study needs local measurements, grid and water connection, and the real turndown range of the reformer. Plant locations are approximate and taken from public sources.
+This is a screening tool. It does not include the power line from the wind farm to the plant, water supply or the real turndown range of the reformer. Urea plants also use the CO₂ from their reformer, so there the CO₂ saving is an upper estimate. Narrow mountain valleys, such as Balykchy, are the least certain. Default costs come from recent projects in the region and the IEA range for electrolysers.
+
+## Changes since the hackathon submission
+
+Version 2, December 2026. (1) The first version said blending is 22-71% cheaper. That was the extra cost of the stand-alone design; put correctly, blending was 18-41% cheaper, and it is 18-43% with the new data. (2) Wind and solar levels now follow the finer atlases. Sumgait and Baku moved up to the best group, Kocaeli became more expensive, and Balykchy improved: the old data missed the wind there. The best cost, about USD 5.3/kg, did not change.
 
 ## Author
 
@@ -109,4 +121,4 @@ Adam Mammadov, Baku Engineering University. Built for the CECECO Clean Energy Ha
 
 ## License
 
-MIT. Fonts: Inter and Space Grotesk (SIL Open Font License), see `docs/fonts/`.
+MIT. Wind and solar levels: Global Wind Atlas and Global Solar Atlas, CC BY 4.0. Fonts: Inter and Space Grotesk (SIL Open Font License), see `docs/fonts/`.

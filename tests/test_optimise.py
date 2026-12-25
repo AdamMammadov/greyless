@@ -1,10 +1,15 @@
+import base64
+import json
 import sys
 from pathlib import Path
 
 import numpy as np
+import scipy.sparse as sp
+from scipy.optimize import linprog
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
-from optimise import BASE_COSTS, blended, crf, flat_supply, grey_cost  # noqa: E402
+from optimise import (BASE_COSTS, KG_PER_MWH, annual_cost_per_mw, blended, crf,  # noqa: E402
+                      flat_supply, grey_cost)
 
 
 def synthetic(seed=1):
@@ -44,3 +49,29 @@ def test_cheaper_capital_lowers_cost():
     hi = blended(fw, fs, costs=dict(BASE_COSTS, wacc=0.10))
     lo = blended(fw, fs, costs=dict(BASE_COSTS, wacc=0.05))
     assert lo["lcoh"] < hi["lcoh"]
+
+
+def packed_site(name, year_index=4):
+    """One year of the hourly profiles that the browser uses."""
+    text = (Path(__file__).resolve().parents[1] / "docs/data/sites.js").read_text()
+    sites = json.loads(text.split("window.GL_SITES = ", 1)[1].rstrip().rstrip(";"))
+    s = next(x for x in sites if x["id"] == name)
+    cut = slice(year_index * 8760, (year_index + 1) * 8760)
+    return [np.frombuffer(base64.b64decode(s[k]), np.uint8)[cut] / 255 for k in ("wind", "solar")]
+
+
+def test_blended_search_matches_linear_programme():
+    # smallest yearly cost for one kilogram: min cost s.t. load <= wind + solar, load <= E, sum(load) = 1 kg
+    fw, fs = packed_site("navoi")
+    T = len(fw)
+    t = np.arange(T)
+    a_w, a_s, a_e, _ = annual_cost_per_mw(BASE_COSTS)
+    c = np.concatenate([[a_w, a_s, a_e], np.zeros(T)])
+    rows = np.concatenate([t, t, t, T + t, T + t])
+    cols = np.concatenate([3 + t, np.zeros(T, int), np.ones(T, int), 3 + t, np.full(T, 2)])
+    vals = np.concatenate([np.ones(T), -fw, -fs, np.ones(T), -np.ones(T)])
+    A_eq = sp.csr_matrix(np.concatenate([np.zeros(3), np.full(T, KG_PER_MWH)])[None, :])
+    lp = linprog(c, A_ub=sp.csr_matrix((vals, (rows, cols)), shape=(2 * T, 3 + T)), b_ub=np.zeros(2 * T),
+                 A_eq=A_eq, b_eq=[1.0], method="highs")
+    assert lp.status == 0
+    assert abs(blended(fw, fs)["lcoh"] / (lp.fun + BASE_COSTS["other_opex"]) - 1) < 0.001

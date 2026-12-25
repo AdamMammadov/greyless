@@ -60,7 +60,7 @@ def regional_map():
     sc = ax.scatter(lon, lat, c=val, cmap=cmap, norm=norm, s=30, marker="s", linewidths=0, zorder=3)
 
     label_ids = {"portqasim": (0.6, -1.4), "navoi": (-1.2, -1.8), "atyrau": (0.8, 0.8), "aliaga": (0.6, -1.5),
-                 "baku": (0.9, -0.3), "kocaeli": (0.5, 0.8), "chirchiq": (-6.5, 0.9), "aktau": (0.9, -0.6),
+                 "sumgait": (0.9, 0.3), "kocaeli": (0.5, 0.8), "chirchiq": (-6.5, 0.9), "aktau": (0.9, -0.6),
                  "sadiqabad": (0.8, 0.2), "balykchy": (0.6, 0.7), "fergana": (-0.5, -1.6)}
     for sid, s in sites.items():
         if s["type"] == "validation":
@@ -83,7 +83,7 @@ def regional_map():
     cb.ax.tick_params(labelsize=7.5, colors=INK2)
     cb.outline.set_visible(False)
     ax.legend(handles=[Line2D([0], [0], marker="s", color="w", markerfacecolor=RAMP[2], markersize=6,
-                              label="Grid point, 238 in total (2023 weather)"),
+                              label="Grid point, 237 in total (2023 weather)"),
                        Line2D([0], [0], marker="o", color="w", markerfacecolor=ORANGE, markeredgecolor="white",
                               markersize=7, label="Industrial hydrogen user (2019-2023 weather)")],
               loc="lower left", frameon=False, fontsize=7.5)
@@ -117,7 +117,7 @@ def case_figure():
                loc="upper left", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(0, 1.13))
     ax1.set_title("a) Port Qasim, one week in March 2023", loc="left", fontsize=9, color=INK, pad=16)
 
-    sites = [("portqasim", "Port Qasim"), ("navoi", "Navoi"), ("atyrau", "Atyrau"), ("aliaga", "Aliağa")]
+    sites = [("portqasim", "Port Qasim"), ("navoi", "Navoi"), ("atyrau", "Atyrau"), ("sumgait", "Sumgait")]
     xb = np.arange(len(sites))
     wdt = 0.36
     blend = [cases[s]["blended_2023"]["lcoh"] for s, _ in sites]
