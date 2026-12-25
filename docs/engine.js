@@ -6,8 +6,8 @@
   const GAS_M3_PER_KG = 4.64;
   const CO2_KG_PER_KG = 8.86;
   const HOURS = 8760;
-  const LIFE = { wind: 25, solar: 25, elec: 20, store: 25 };
-  const FIXED = { windOm: 35, solarOm: 15, elecOm: 0.03, storeCapex: 500, storeOm: 0.02, otherOpex: 0.1 };
+  const LIFE = { wind: 25, solar: 25, elec: 20, store: 25, line: 25 };
+  const FIXED = { windOm: 35, solarOm: 15, elecOm: 0.03, storeCapex: 500, storeOm: 0.02, lineFixed: 5e6, lineOm: 0.01, otherOpex: 0.1 };
   const MONTH_START = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365];
 
   function decodeU8(b64) {
@@ -29,7 +29,12 @@
     return (r * f) / (f - 1);
   }
 
-  // annualised cost per MW (per kg for storage), USD per year
+  // capital cost of the line from the wind farm to the plant: two substations plus a cost per km, USD
+  function lineCapex(c) {
+    return c.lineKm > 0 ? FIXED.lineFixed + 1000 * c.lineCost * c.lineKm : 0;
+  }
+
+  // annualised cost per MW (per kg for storage, total for the line), USD per year
   function annualCosts(c) {
     const r = c.wacc / 100;
     return {
@@ -37,6 +42,7 @@
       s: 1000 * (c.solarCapex * crf(r, LIFE.solar) + FIXED.solarOm),
       e: 1000 * c.elecCapex * (crf(r, LIFE.elec) + FIXED.elecOm),
       st: FIXED.storeCapex * (crf(r, LIFE.store) + FIXED.storeOm),
+      l: lineCapex(c) * (crf(r, LIFE.line) + FIXED.lineOm),
     };
   }
 
@@ -62,7 +68,7 @@
           sum += g < E ? g : E;
         }
         const prod = (sum * KG_PER_MWH) / nYears;
-        const unit = prod > 0 ? (a.e * E + a.w * w + a.s * s) / prod : Infinity;
+        const unit = prod > 0 ? (a.e * E + a.w * w + a.s * s + (w > 0 ? a.l : 0)) / prod : Infinity;
         if (unit < best.unit) best = { unit, w, s };
       }
     }
@@ -99,7 +105,8 @@
       monthly[m] += u;
     }
     const prod = (used * KG_PER_MWH) / nYears;
-    const total = a.w * w + a.s * s + a.e * E;
+    const line = w > 0 ? a.l : 0;
+    const total = a.w * w + a.s * s + a.e * E + line;
     const lcoh = total / prod + FIXED.otherOpex;
     const grey = greyCost(c);
     return {
@@ -108,8 +115,8 @@
       monthly: monthly.map((u) => (u * KG_PER_MWH) / nYears / 1000),
       cf: used / (E * fw.length),
       curtailed: gen > 0 ? 1 - used / gen : 0,
-      capex: (w * c.windCapex + s * c.solarCapex + E * c.elecCapex) / 1000,
-      split: { wind: (a.w * w) / prod, solar: (a.s * s) / prod, elec: (a.e * E) / prod, other: FIXED.otherOpex },
+      capex: (w * c.windCapex + s * c.solarCapex + E * c.elecCapex) / 1000 + (w > 0 ? lineCapex(c) / 1e6 : 0),
+      split: { wind: (a.w * w) / prod, solar: (a.s * s) / prod, elec: (a.e * E) / prod, line: line / prod, other: FIXED.otherOpex },
       gasSaved: (prod * GAS_M3_PER_KG) / 1e6,
       co2: (prod * CO2_KG_PER_KG) / 1000,
       grey: grey.total,
@@ -119,7 +126,7 @@
   }
 
   // Fast search on a precomputed surface of electrolyser capacity factors over (wind/E, solar/E).
-  // Production is linear in (W, S, E), so the result holds for any electrolyser size.
+  // Production is linear in (W, S, E); only the power line does not scale with the electrolyser.
   function optimiseSurface(surf, ratios, c) {
     const a = annualCosts(c);
     const n = ratios.length;
@@ -129,7 +136,8 @@
         const cf = surf[i * n + j];
         if (cf <= 0) continue;
         const kg = cf * HOURS * KG_PER_MWH;
-        const lcoh = (a.w * ratios[i] + a.s * ratios[j] + a.e) / kg + FIXED.otherOpex;
+        const line = ratios[i] > 0 ? a.l / c.elecMw : 0;
+        const lcoh = (a.w * ratios[i] + a.s * ratios[j] + a.e + line) / kg + FIXED.otherOpex;
         if (lcoh < best.lcoh) best = { lcoh, i, j, cf };
       }
     }
@@ -150,12 +158,53 @@
   function flatCost(flat, c) {
     const a = annualCosts(c);
     const total = a.w * flat.wind_mw + a.s * flat.solar_mw + a.e * flat.elec_mw + a.st * flat.store_t * 1000;
-    return total / (flat.h2_t * 1000) + FIXED.otherOpex;
+    // the offline design belongs to a 20 MW blended project; it scales, the line does not
+    const line = flat.wind_mw > 0.5 ? a.l / (c.elecMw / 20) : 0;
+    return (total + line) / (flat.h2_t * 1000) + FIXED.otherOpex;
+  }
+
+  // Small seeded generator, so the same inputs always give the same range.
+  function random(seed) {
+    let x = seed >>> 0;
+    return () => {
+      x = (x + 0x6d2b79f5) >>> 0;
+      let v = Math.imul(x ^ (x >>> 15), 1 | x);
+      v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v;
+      return ((v ^ (v >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function triangular(u) {
+    return u < 0.5 ? Math.sqrt(2 * u) - 1 : 1 - Math.sqrt(2 * (1 - u));
+  }
+
+  // Half-widths of the assumed errors: share of the central value, percentage points for the cost of capital.
+  const SPREAD = { wind: 0.2, solar: 0.2, elec: 0.23, line: 0.5, yield: 0.12, kwh: 0.06, wacc: 2 };
+
+  // Cost range for a given design when all uncertain inputs vary at the same time.
+  function costRange(c, d, n = 2000) {
+    const rnd = random(7);
+    const t = () => triangular(rnd());
+    const out = new Float64Array(n);
+    for (let k = 0; k < n; k++) {
+      const v = {
+        ...c,
+        windCapex: c.windCapex * (1 + SPREAD.wind * t()),
+        solarCapex: c.solarCapex * (1 + SPREAD.solar * t()),
+        elecCapex: c.elecCapex * (1 + SPREAD.elec * t()),
+        wacc: Math.max(1, c.wacc + SPREAD.wacc * t()),
+      };
+      const a = annualCosts(v);
+      const line = d.w > 0 ? a.l * (1 + SPREAD.line * t()) : 0;
+      const prod = (d.prod * (1 + SPREAD.yield * t())) / (1 + SPREAD.kwh * t());
+      out[k] = (a.w * d.w + a.s * d.s + a.e * d.E + line) / prod + FIXED.otherOpex;
+    }
+    out.sort();
+    return { lo: out[Math.floor(0.1 * n)], mid: out[Math.floor(0.5 * n)], hi: out[Math.floor(0.9 * n)] };
   }
 
   const api = {
     KG_PER_MWH, GAS_M3_PER_KG, CO2_KG_PER_KG, HOURS, FIXED,
-    decodeU8, decodeU16, annualCosts, greyCost, optimiseHourly, summarise, optimiseSurface, meanSurface, flatCost,
+    decodeU8, decodeU16, annualCosts, greyCost, optimiseHourly, summarise, optimiseSurface, meanSurface, flatCost, lineCapex, costRange,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GL = api;

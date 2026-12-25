@@ -23,24 +23,24 @@ Everything runs in the browser; there is no server.
 
 ## Why existing plants
 
-An ammonia plant already has a steam methane reformer that can turn down. If green hydrogen is blended in whenever wind and sun are available and the reformer covers the rest, no large hydrogen storage is needed. Across the 14 sites that is 18-43% cheaper than delivering the same yearly volume as a flat stream from storage.
+An ammonia plant already has a steam methane reformer that can turn down. If green hydrogen is blended in whenever wind and sun are available and the reformer covers the rest, no large hydrogen storage is needed. Across the 14 sites that is 17-45% cheaper than delivering the same yearly volume as a flat stream from storage.
 
 ## Results at base costs (20 MW electrolyser, 2019-2023 weather)
 
 | Site | LCOH, USD/kg |
 |---|---|
-| Sumgait, Azerbaijan | 5.32 |
-| Baku, Azerbaijan | 5.33 |
-| Atyrau, Kazakhstan | 5.37 |
-| Port Qasim, Pakistan | 5.38 |
-| Aktau, Kazakhstan | 5.54 |
-| Navoi, Uzbekistan | 5.60 |
+| Sumgait, Azerbaijan | 5.68 (5.0-6.4) |
+| Baku, Azerbaijan | 5.75 (5.1-6.5) |
+| Atyrau, Kazakhstan | 5.76 (5.1-6.5) |
+| Port Qasim, Pakistan | 5.81 (5.1-6.5) |
+| Aktau, Kazakhstan | 5.89 (5.2-6.6) |
+| Navoi, Uzbekistan | 6.05 (5.4-6.8) |
 | ... | ... |
-| Fergana, Uzbekistan | 9.15 |
+| Fergana, Uzbekistan | 9.15 (8.1-10.3) |
 
-The first four are too close to rank. If the wind farm gets an average or a top location instead of a good one, Sumgait moves between 5.06 and 5.64.
+In brackets: likely range, 8 cases in 10. The first five are too close to rank. The figures include the power line from the wind farm to the plant, about USD 0.4/kg at this size and much less for larger projects.
 
-With 2030 equipment costs and 5% finance the best sites reach about USD 3.3/kg, against USD 2.15-2.61/kg for grey hydrogen with CO2 at USD 85/t.
+With 2030 equipment costs and 5% finance the best sites reach about USD 3.6/kg, against USD 2.15-2.61/kg for grey hydrogen with CO2 at USD 85/t.
 
 ## Repository
 
@@ -87,7 +87,7 @@ node --test tests/engine.test.js
 pytest -q tests/
 ```
 
-The Node tests check that the browser engine reproduces the Python results for every site, that the fast surface search stays within 1% of the hourly search, that the cost per kg does not depend on electrolyser size, and that the stand-alone designs re-costed in the browser match the linear programme.
+The Node tests check that the browser engine reproduces the Python results for every site, that the fast surface search stays within 1% of the hourly search, that without the power line the cost per kg does not depend on electrolyser size, and that the stand-alone designs re-costed in the browser match the linear programme.
 
 ## Method in short
 
@@ -96,9 +96,11 @@ The Node tests check that the browser engine reproduces the Python results for e
 - Wind: hourly shear to a 120 m hub, generic 4-5 MW power curve, 12% losses.
 - Solar: single-axis tracking plant, DC/AC 1.3, pvlib.
 - Electrolyser: 54 kWh/kg, hourly load = min(electrolyser size, wind + solar).
-- Sizing: search over wind and solar capacity with local refinement; checked against a linear programme on the same data (within 0.1%). Because output is linear in plant size, the cost per kg depends only on the wind/electrolyser and solar/electrolyser ratios, which lets the map and ranking update instantly.
+- Sizing: search over wind and solar capacity with local refinement; checked against a linear programme on the same data (within 0.1%). Because output is linear in plant size, the cost per kg depends, apart from the power line, only on the wind/electrolyser and solar/electrolyser ratios, which lets the map and ranking update instantly.
 - Stand-alone supply: linear programme over 8,760 hours with hydrogen storage at USD 500/kg, HiGHS solver.
 - Base costs: wind 1,400 USD/kW (Khizi-Absheron), solar 1,140 USD/kW (Garadagh), electrolyser 1,950 USD/kW (IEA range for Chinese systems installed outside China), 8% cost of capital, 25/25/20 year lives.
+- Power line: two substations (USD 5 million) and USD 200,000/km, my assumption. Length: 1.3 times the distance to the nearest 3 x 3 km patch with 75th-percentile wind, at least 10 km.
+- Likely range: 2,000 random variations of all uncertain inputs (triangular, equipment about 20% either way, cost of capital 2 points, yield 12%, line 50%).
 - Grey hydrogen: 4.64 m3 gas and 8.86 kg CO2 per kg (76% reformer efficiency, IPCC factor 56.1 t CO2/TJ).
 
 ## Validation
@@ -109,11 +111,11 @@ Sources: EBRD (893 GWh/yr for Khizi-Absheron), AIIB (350 GWh/yr for Zhanatas), A
 
 ## Limits
 
-This is a screening tool. It does not include the power line from the wind farm to the plant, water supply or the real turndown range of the reformer. Urea plants also use the CO₂ from their reformer, so there the CO₂ saving is an upper estimate. Narrow mountain valleys, such as Balykchy, are the least certain. Default costs come from recent projects in the region and the IEA range for electrolysers.
+This is a screening tool. Water supply, land permits and the real turndown range of the reformer are not included. The electrolyser may run at any load; a 10% minimum would cut output by about 1% or less at the sites tested. Urea plants also use the CO₂ from their reformer, so there the CO₂ saving is an upper estimate. Narrow mountain valleys, such as Balykchy, are the least certain. Default costs come from recent projects in the region and the IEA range for electrolysers.
 
 ## Changes since the hackathon submission
 
-Version 2, December 2026. (1) The first version said blending is 22-71% cheaper. That was the extra cost of the stand-alone design; put correctly, blending was 18-41% cheaper, and it is 18-43% with the new data. (2) Wind and solar levels now follow the finer atlases. Sumgait and Baku moved up to the best group, Kocaeli became more expensive, and Balykchy improved: the old data missed the wind there. The best cost, about USD 5.3/kg, did not change.
+Version 3, December 2026. (1) The first version said blending is 22-71% cheaper. That was the extra cost of the stand-alone design; put correctly, blending was 18-41% cheaper, and it is 17-45% now. (2) Wind and solar levels follow the finer atlases. Sumgait and Baku moved up to the best group, Kocaeli became more expensive, and Balykchy improved: the old data missed the wind there. (3) The power line to the plant is now included. It adds about USD 0.4/kg for a 20 MW project, so the best cost rose from USD 5.3 to 5.7/kg. (4) Each result now has a likely range.
 
 ## Author
 

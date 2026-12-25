@@ -20,6 +20,7 @@ import numpy as np
 import rasterio
 from rasterio.features import geometry_mask
 from rasterio.windows import from_bounds
+from scipy.ndimage import uniform_filter
 from shapely.geometry import shape
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +33,14 @@ def land_shapes():
     geo = json.load(open(ROOT / "data/ne_50m_countries.geojson"))
     names = ((f["properties"]["ADMIN"].replace("Turkey", "Türkiye"), f) for f in geo["features"])
     return {n: shape(f["geometry"]) for n, f in names if n in ISO}
+
+
+def nearest_good_land(a, r_km, level, ny, nx):
+    """Distance to the closest patch of about 3 x 3 km where most land reaches the wind level."""
+    good = (np.nan_to_num(a) >= level).astype(float)
+    size = (max(1, round(3 / (100 / ny))), max(1, round(3 / (100 / nx))))
+    ok = (uniform_filter(good, size) >= 0.7) & (r_km >= 3) & (r_km <= 50)
+    return float(r_km[ok].min()) if ok.any() else None
 
 
 def wind_job(job):
@@ -56,6 +65,11 @@ def wind_job(job):
             q = np.percentile(ring, [50, 75, 90])
             out[p["id"]] = {"ws100_p50": q[0], "ws100_p75": q[1], "ws100_p90": q[2],
                             "ws100_here": near.mean() if near.size else None}
+            a[sea | (r > 1)] = np.nan
+            km = nearest_good_land(a, 50 * r, q[1], ny, nx)
+            if km:
+                # 30 % detour, and never closer than 10 km: land next to a plant is usually built up
+                out[p["id"]].update(good_wind_km=km, line_km=round(max(10, 1.3 * km)))
     return out
 
 

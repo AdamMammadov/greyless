@@ -81,14 +81,14 @@
     </div>
 
     <div class="kpis" id="kpis">
-      <div class="kpi big"><div class="k" data-i18n="k_lcoh"></div><div class="v" id="k-lcoh">-</div><div class="s" id="k-range"></div></div>
+      <div class="kpi big"><div class="k" data-i18n="k_lcoh"></div><div class="v" id="k-lcoh">-</div><div class="s" id="k-unc"></div><div class="s" id="k-range"></div></div>
       <div class="kpi big"><div class="k" data-i18n="k_grey"></div><div class="v" id="k-grey">-</div><div class="s" id="k-gap"></div></div>
       <div class="kpi"><div class="k" data-i18n="k_mix"></div><div class="v" id="k-mix">-</div></div>
       <div class="kpi"><div class="k" data-i18n="k_h2"></div><div class="v" id="k-h2">-</div></div>
       <div class="kpi"><div class="k" data-i18n="k_cf"></div><div class="v" id="k-cf">-</div></div>
       <div class="kpi"><div class="k" data-i18n="k_capex"></div><div class="v" id="k-capex">-</div></div>
       <div class="kpi"><div class="k" data-i18n="k_gas"></div><div class="v" id="k-gas">-</div></div>
-      <div class="kpi"><div class="k" data-i18n="k_co2"></div><div class="v" id="k-co2">-</div></div>
+      <div class="kpi"><div class="k" data-i18n="k_co2"></div><div class="v" id="k-co2">-</div><div class="s" id="k-co2-note"></div></div>
     </div>
 
     <div class="card" id="split-card">
@@ -115,6 +115,8 @@
         <label><span data-i18n="in_solar"></span> <span><b id="v-solarCapex"></b> USD/kW</span><input type="range" id="solarCapex" min="400" max="1600" step="20"></label>
         <label><span data-i18n="in_elecCapex"></span> <span><b id="v-elecCapex"></b> USD/kW</span><input type="range" id="elecCapex" min="500" max="3000" step="50"></label>
         <label><span data-i18n="in_wacc"></span> <span><b id="v-wacc"></b> %</span><input type="range" id="wacc" min="3" max="14" step="0.5"></label>
+        <label><span data-i18n="in_lineKm"></span> <span><b id="v-lineKm"></b> km</span><input type="range" id="lineKm" min="0" max="100" step="1"></label>
+        <label><span data-i18n="in_lineCost"></span> <span><b id="v-lineCost"></b> 000 USD/km</span><input type="range" id="lineCost" min="50" max="600" step="25"></label>
         <label><span data-i18n="in_gas"></span> <span><b id="v-gas"></b> USD/1000 m³</span><input type="range" id="gas" min="100" max="700" step="10"></label>
         <label><span data-i18n="in_carbon"></span> <span><b id="v-carbon"></b> USD/t CO₂</span><input type="range" id="carbon" min="0" max="200" step="5"></label>
       </div>

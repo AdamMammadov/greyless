@@ -17,11 +17,11 @@ packed = []
 for s in sites:
     fw, fs = site_profiles(ROOT / "data/raw", s, YEARS, ATLAS[s["id"]])
     q = lambda a: base64.b64encode(np.round(np.clip(a, 0, 1) * 255).astype(np.uint8).tobytes()).decode()
-    packed.append(dict(s, wind=q(fw), solar=q(fs)))
+    packed.append(dict(s, line_km=ATLAS[s["id"]]["line_km"], wind=q(fw), solar=q(fs)))
 (OUT / "sites.js").write_text("window.GL_YEARS = %s;\nwindow.GL_SITES = %s;\n" % (json.dumps(YEARS), json.dumps(packed)))
 
 grid = json.load(open(ROOT / "data/processed/grid.json"))
-slim = [[p["lat"], p["lon"], round(p["lcoh"], 2), round(p["wind_cf"], 3), round(p["solar_cf"], 3), p["country"]] for p in grid]
+slim = [[p["lat"], p["lon"], round(p["lcoh"], 2), round(p["wind_cf"], 3), round(p["solar_cf"], 3), p["country"], p["line_km"]] for p in grid]
 (OUT / "grid.js").write_text("window.GL_GRID = %s;\n" % json.dumps(slim, ensure_ascii=False))
 
 geo = json.load(open(ROOT / "data/ne_50m_countries.geojson"))

@@ -8,8 +8,8 @@ const PRESETS = {
   y2030: { windCapex: 1000, solarCapex: 600, elecCapex: 1500, wacc: 8 },
   y2030f: { windCapex: 1000, solarCapex: 600, elecCapex: 1500, wacc: 5 },
 };
-const cfg = { elecMw: 20, windCapex: 1400, solarCapex: 1140, elecCapex: 1950, wacc: 8, gas: 300, carbon: 85, years: "all" };
-const COLORS = { wind: "#257de0", solar: "#f47230", elec: "#00b894", other: "#ee7fac", store: "#f2a600" };
+const cfg = { elecMw: 20, windCapex: 1400, solarCapex: 1140, elecCapex: 1950, wacc: 8, gas: 300, carbon: 85, lineKm: 0, lineCost: 200, years: "all" };
+const COLORS = { wind: "#257de0", solar: "#f47230", elec: "#00b894", line: "#f2a600", other: "#ee7fac", flat: "#8d939a" };
 const RAMP = ["#0e3d7e", "#1757ac", "#2370cd", "#338ced", "#6aabf1", "#9dc8f7", "#cce3fd"];
 const BINS = [5.0, 5.5, 6.0, 6.5, 7.0, 8.0];
 const CODE = { "Azerbaijan": "AZ", "Kazakhstan": "KZ", "Kyrgyzstan": "KG", "Pakistan": "PK", "Türkiye": "TR", "Uzbekistan": "UZ" };
@@ -52,8 +52,8 @@ const siteRatios = SURF.site_ratios;
 const gridRatios = SURF.grid_ratios;
 const gridAll = GL.decodeU16(SURF.grid);
 const gridN = gridRatios.length * gridRatios.length;
-const grid = window.GL_GRID.map(([lat, lon, lcoh, wcf, scf, c], k) => ({
-  lat, lon, wcf, scf, country: c, surf: gridAll.subarray(k * gridN, (k + 1) * gridN), lcoh,
+const grid = window.GL_GRID.map(([lat, lon, lcoh, wcf, scf, c, lineKm], k) => ({
+  lat, lon, lineKm, wcf, scf, country: c, surf: gridAll.subarray(k * gridN, (k + 1) * gridN), lcoh,
 }));
 
 function profiles(site, which) {
@@ -70,7 +70,7 @@ function colorFor(lcoh) {
   return RAMP[i];
 }
 function isBase() {
-  return ["windCapex", "solarCapex", "elecCapex", "wacc"].every((k) => cfg[k] === PRESETS.base[k]);
+  return ["windCapex", "solarCapex", "elecCapex", "wacc"].every((k) => cfg[k] === PRESETS.base[k]) && cfg.lineCost === 200 && cfg.elecMw === 20;
 }
 
 /* ---------- map ---------- */
@@ -114,7 +114,7 @@ window.addEventListener("resize", () => {
 
 function recolorGrid() {
   grid.forEach((g, k) => {
-    g.lcoh = GL.optimiseSurface(g.surf, gridRatios, cfg).lcoh;
+    g.lcoh = GL.optimiseSurface(g.surf, gridRatios, { ...cfg, lineKm: g.lineKm }).lcoh;
     gridMarkers[k].setStyle({ fillColor: colorFor(g.lcoh) });
   });
   renderLegend();
@@ -129,7 +129,7 @@ function renderLegend() {
 
 /* ---------- controls ---------- */
 
-const sliders = ["elecMw", "windCapex", "solarCapex", "elecCapex", "wacc", "gas", "carbon"];
+const sliders = ["elecMw", "windCapex", "solarCapex", "elecCapex", "wacc", "lineKm", "lineCost", "gas", "carbon"];
 const showVal = (k) => { $("v-" + k).textContent = k === "wacc" ? nf(cfg[k], 1) : nf(cfg[k]); };
 
 function syncInputs() {
@@ -191,6 +191,9 @@ $("report-btn").addEventListener("click", printReport);
 
 function selectSite(id) {
   current = sites.find((s) => s.id === id);
+  cfg.lineKm = current.line_km;
+  $("lineKm").value = cfg.lineKm;
+  showVal("lineKm");
   $("site").value = id;
   for (const [sid, m] of Object.entries(siteMarkers)) {
     m.setStyle(sid === id ? { radius: 10, color: "#191919", weight: 2.5 } : { radius: 7, color: "#ffffff", weight: 2 });
@@ -202,6 +205,7 @@ function selectSite(id) {
 function compute() {
   const { fw, fs, n } = profiles(current, cfg.years);
   result = GL.optimiseHourly(fw, fs, n, cfg);
+  result.range = GL.costRange(cfg, result);
   renderAll();
 }
 
@@ -226,6 +230,8 @@ function updateKpis() {
   $("k-range").textContent = r.years.length > 1
     ? t("k_range", { a: nf(Math.min(...r.years), 2), b: nf(Math.max(...r.years), 2), n: r.years.length })
     : t("k_year", { y: cfg.years });
+  $("k-unc").textContent = t("k_unc", { a: nf(r.range.lo, 1), b: nf(r.range.hi, 1) });
+  $("k-co2-note").textContent = /urea/.test(current.plant) ? t("co2_urea") : "";
   $("k-grey").textContent = usdkg(r.grey);
   $("k-gap").textContent = r.gap > 0
     ? t("k_gap", { g: nf(r.gap, 2), c: nf(r.breakEvenCarbon) })
@@ -256,7 +262,7 @@ function bindTips(root, sel, html) {
 }
 
 function splitParts() {
-  return [["wind", t("p_wind")], ["solar", t("p_solar")], ["elec", t("p_elec")], ["other", t("p_other")]];
+  return [["wind", t("p_wind")], ["solar", t("p_solar")], ["elec", t("p_elec")], ["line", t("p_line")], ["other", t("p_other")]];
 }
 
 function renderSplit() {
@@ -289,7 +295,7 @@ function renderCompare() {
   $("compare").innerHTML =
     `<div class="cmp">` +
     `<div>${t("compare_blend")}<div class="bar" style="width:${(100 * c.blend) / max}%;background:${COLORS.wind}"></div></div><div class="val">${usdkg(c.blend)}</div>` +
-    `<div>${t("compare_flat")}<div class="bar" style="width:${(100 * c.flat) / max}%;background:${COLORS.store}"></div></div><div class="val">${usdkg(c.flat)} <span class="more">+${nf(c.more)}%</span></div>` +
+    `<div>${t("compare_flat")}<div class="bar" style="width:${(100 * c.flat) / max}%;background:${COLORS.flat}"></div></div><div class="val">${usdkg(c.flat)} <span class="more">+${nf(c.more)}%</span></div>` +
     `</div><div class="muted small" style="margin-top:6px">${t("compare_note", { t: nf(c.storeT), h: nf(c.hours) })}</div>`;
 }
 
@@ -443,7 +449,7 @@ function rankRows() {
     .map((s) => {
       let r;
       if (s.id === current.id) r = result;
-      else r = GL.optimiseSurface(siteSurface(s, cfg.years), siteRatios, cfg);
+      else r = GL.optimiseSurface(siteSurface(s, cfg.years), siteRatios, { ...cfg, lineKm: s.line_km });
       return { s, r, gap: r.lcoh - grey.total, be: ((r.lcoh - grey.gas) / GL.CO2_KG_PER_KG) * 1000 };
     })
     .sort((a, b) => a.r.lcoh - b.r.lcoh);
@@ -478,6 +484,7 @@ function printReport() {
         <h2>${t("r_result")}</h2>
         <div class="big">${usdkg(r.lcoh)}</div>
         <div>${r.years.length > 1 ? t("k_range", { a: nf(Math.min(...r.years), 2), b: nf(Math.max(...r.years), 2), n: r.years.length }) : t("k_year", { y: cfg.years })}</div>
+        <div>${t("k_unc", { a: nf(r.range.lo, 1), b: nf(r.range.hi, 1) })}</div>
         <p>${t("k_grey")}: <b>${usdkg(r.grey)}</b>. ${r.gap > 0 ? t("k_gap", { g: nf(r.gap, 2), c: nf(r.breakEvenCarbon) }) : t("k_cheaper", { g: nf(-r.gap, 2) })}</p>
       </div>
       <div>
@@ -490,7 +497,7 @@ function printReport() {
           ${row(t("r_curt"), `${nf(r.curtailed * 100)}%`)}
           ${row(t("k_capex"), t("fmt_musd", { x: nf(r.capex) }))}
           ${row(t("k_gas"), t("fmt_mm3", { x: nf(r.gasSaved, 1) }))}
-          ${row(t("k_co2"), t("fmt_tyr", { x: nf(r.co2) }))}
+          ${row(t("k_co2") + (/urea/.test(current.plant) ? ` (${t("co2_urea")})` : ""), t("fmt_tyr", { x: nf(r.co2) }))}
         </table>
       </div>
     </div>
@@ -503,6 +510,7 @@ function printReport() {
           ${row(t("in_solar"), `${nf(cfg.solarCapex)} USD/kW`)}
           ${row(t("in_elecCapex"), `${nf(cfg.elecCapex)} USD/kW`)}
           ${row(t("in_wacc"), `${nf(cfg.wacc, 1)}%`)}
+          ${row(t("in_lineKm"), `${nf(cfg.lineKm)} km, ${nf(cfg.lineCost)} 000 USD/km`)}
           ${row(t("in_gas"), `${nf(cfg.gas)} USD/1000 m³`)}
           ${row(t("in_carbon"), `${nf(cfg.carbon)} USD/t CO₂`)}
         </table>
